@@ -321,6 +321,9 @@ tbody tr.over{box-shadow:inset 0 2px 0 var(--acid)}
 .qc .ask{font-size:12.5px;color:var(--muted);margin-top:8px}
 .ans{margin-top:14px;padding:13px;border-radius:12px;border-left:3px solid var(--teal);background:rgba(5,10,13,.74);font-size:13.5px;display:none;line-height:1.55}
 .ans.on{display:block;animation:fi .26s}
+.ctx{margin-top:10px;padding:11px 13px;border-radius:12px;border-left:3px solid var(--magenta);background:rgba(5,10,13,.74);font-size:12.5px;color:var(--dim);line-height:1.55;display:none}
+.ctx.on{display:block;animation:fi .26s}
+.ctx b{color:var(--acid)}
 .ans b{color:var(--acid)}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .qm{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
@@ -800,9 +803,9 @@ details.fold .in2 p:last-child{margin:0}
   <div class="comm">
     <div class="panel pad rev">
       <div class="qc"><span class="cat" id="qCat">Цифры</span><h3 id="qTitle">Откуда 10,5 миллиарда выручки от новых покупателей?</h3>
-        <div class="ask" id="qAsk">Проверка происхождения главной коммерческой цифры.</div>
-        <div class="ans" id="qAns">Это расчёт по последовательности сужений, а не наблюдение. Освободившийся спрос 412–824 млрд как заместительная оценка, доступная часть 10–15 %, привлечённые 10–20 %, ставшие постоянными 70–80 %. Минимум 2,9, база 9–12, максимум 19,8 ограничен 18. Для сводных расчётов взята середина <b>10,5</b>. Проверка: при среднем объёме 200 млн это <b>52 постоянных покупателя</b>, то есть 6,6 % из 800 заявок.</div>
-        <div class="qm"><button class="btn sm pri" id="qReveal">Показать ответ</button><button class="btn sm" id="qNext">Следующий</button><button class="btn sm gh" id="qDone">Могу защитить</button><button class="btn sm gh" id="qJump">К разделу</button><span class="pill v" id="qConf">уверенность: средняя-низкая</span></div></div>
+        <div class="ctx" id="qCtx"></div>
+        <div class="ans" id="qAns"></div>
+        <div class="qm"><button class="btn sm pri" id="qReveal">Показать ответ</button><button class="btn sm gh" id="qCtxBtn">Показать суть события и добавленный контекст</button><button class="btn sm" id="qNext">Следующий</button><button class="btn sm gh" id="qDone">Могу защитить</button><button class="btn sm gh" id="qJump">К разделу</button><span class="pill v" id="qConf">уверенность: средняя-низкая</span></div></div>
       <div class="hr"></div>
       <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px"><span class="lbl">Готовность к защите</span><span class="mono sm2" id="qProgT">0 / 16</span></div>
       <div class="pr"><i id="qProg" style="width:0%"></i></div>
@@ -1634,7 +1637,9 @@ function renderQList(){const rows=qRows(),h=$('#qList');if(!h)return;
   $('#qProgT').textContent=`${QD.size} / ${Q.length}`;
   $('#qProg').style.width=(QD.size/Q.length*100).toFixed(1)+'%'}
 function renderQ(){const x=Q[QI];if(!x)return;
-  $('#qCat').textContent=x[0];$('#qTitle').textContent=x[3];$('#qAsk').textContent=x[4];
+  $('#qCat').textContent=x[0];$('#qTitle').textContent=x[3];
+  const c=$('#qCtx');c.innerHTML=`<b>Суть события:</b> ${es(x[4])}<br><b>Добавленный контекст:</b> категория «${es(x[0])}» · переход к разделу «${({'model':'Модель','corridor':'Коридор','stops':'Остановка','decision':'Решение'}[x[2]]||x[2])}»`;c.classList.remove('on');
+  $('#qCtxBtn').textContent='Показать суть события и добавленный контекст';
   const a=$('#qAns');a.innerHTML=x[5];a.classList.remove('on');
   $('#qReveal').textContent='Показать ответ';$('#qConf').textContent='уверенность: '+x[1];
   $('#qDone').textContent=QD.has(QI)?'Отмечено ✓':'Могу защитить';renderQList()}
@@ -1883,6 +1888,8 @@ $('#dClose').addEventListener('click',closeDrawer);
 $('#scrim').addEventListener('click',closeDrawer);
 $('#qReveal').addEventListener('click',()=>{const a=$('#qAns'),on=a.classList.toggle('on');
   $('#qReveal').textContent=on?'Скрыть ответ':'Показать ответ';sfx.tick()});
+$('#qCtxBtn').addEventListener('click',()=>{const c=$('#qCtx'),on=c.classList.toggle('on');
+  $('#qCtxBtn').textContent=on?'Скрыть суть события и добавленный контекст':'Показать суть события и добавленный контекст';sfx.tick()});
 $('#qNext').addEventListener('click',()=>{const r=qRows();if(!r.length)return;
   const i=r.findIndex(x=>x.i===QI);QI=r[(i+1)%r.length].i;renderQ();sfx.slide()});
 $('#qDone').addEventListener('click',()=>{QD.has(QI)?QD.delete(QI):(QD.add(QI),sfx.ok());
