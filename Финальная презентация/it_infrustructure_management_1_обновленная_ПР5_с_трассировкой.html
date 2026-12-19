@@ -458,6 +458,26 @@ details.fold .in2 p:last-child{margin:0}
 :focus-visible{outline:2px solid var(--acid);outline-offset:3px}.topnav a,.btn,.source-link,.source-marker,button,select,input,textarea{transition:background .16s,border-color .16s,box-shadow .16s,color .16s,transform .16s}.topnav a.on{box-shadow:inset 0 -2px var(--acid),0 0 16px rgba(16,217,196,.1)}.panel:hover{border-color:var(--line2)}.card:hover,.kpi:hover,.hz:hover,.trace-card:hover{border-color:var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.32);transform:translateY(-1px)}.side h3{padding-bottom:8px;border-bottom:1px solid var(--line)}.side .group{margin-top:18px}.section-title{padding-bottom:12px;border-bottom:1px solid var(--line)}.section-title h2{letter-spacing:.02em}.section-title p{line-height:1.55}.chart-controls{padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(7,12,16,.42);margin-bottom:14px}.chart-controls label{min-width:170px}.chart-controls select,.chart-controls button{width:100%;min-width:0}.chart-controls button{width:auto;align-self:end}.chart-card{min-width:0}.chart-card h3{line-height:1.1}.chart-wrap{box-shadow:inset 0 0 24px rgba(0,0,0,.18)}.chart-point{transition:r .12s,filter .12s}.chart-point:hover,.chart-point:focus-visible{r:6;filter:drop-shadow(0 0 5px var(--acid))}.metric-table{border:1px solid var(--line);border-radius:10px;background:rgba(7,12,16,.35);max-width:100%;overflow:auto}.metric-table table{min-width:720px;margin:0}.metric-table th{position:sticky;top:0;background:var(--surface2);z-index:1}.trace-list{min-width:0}.trace-list>.card{overflow:hidden}.mermaid-wrap{scrollbar-color:var(--tealD) var(--bitumen2)}.mermaid-wrap::-webkit-scrollbar{height:10px}.mermaid-wrap::-webkit-scrollbar-thumb{border-width:2px}.focus{line-height:1.55}.focus p{color:var(--dim)}.detail-frame{display:block;min-height:760px;background:var(--bitumen2);border-color:var(--line2)}.empty{border:1px dashed var(--line2);border-radius:12px;padding:24px;text-align:center;color:var(--muted);background:rgba(7,12,16,.35)}
 @media(max-width:950px){.top{align-items:flex-start;flex-wrap:wrap;height:auto;min-height:118px;padding:12px 18px}.topnav{width:100%;padding-bottom:2px}.chart-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.chart-controls button{width:100%}.detail-frame{min-height:640px}}
 @media(max-width:700px){.top{padding:10px 12px}.topnav{gap:2px}.topnav a{font-size:12px;padding:7px 8px;white-space:nowrap}.layout{display:block;padding:10px}.side{position:static;height:auto;max-height:none;margin-bottom:12px}.side #sidenav{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px}.side #sidenav a{min-width:max-content}.main{width:100%}details.pp{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:rgba(7,12,16,.4);padding:10px 12px}details.pp summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px}.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px}.pp-i{border-left:3px solid var(--teal);background:rgba(16,217,196,.06);border-radius:8px;padding:8px 10px}.pp-i span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.pp-i b{font-size:13px;line-height:1.4;color:var(--bone)}
+/* ---------- паспорт проекта: таблица ---------- */
+details.pp summary::before{content:'▶ ';color:var(--teal);font-size:11px}
+details.pp[open]>summary::before{content:'▼ '}
+.pp-table-wrap{margin-top:12px;border:1px solid var(--line);border-radius:11px;overflow:auto;background:rgba(7,12,16,.35)}
+.pp-table{width:100%;min-width:680px;border-collapse:collapse;font-size:13px}
+.pp-table thead th{position:sticky;top:0;z-index:1;background:#0d1a22;color:var(--muted);font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2)}
+.pp-table tbody tr:nth-child(even){background:rgba(16,217,196,.035)}
+.pp-table tbody tr:hover{background:rgba(16,217,196,.09)}
+.pp-table td,.pp-table th{padding:9px 12px;border-bottom:1px solid rgba(34,64,76,.6);vertical-align:top;line-height:1.45;text-align:left}
+.pp-table tbody tr:last-child td,.pp-table tbody tr:last-child th{border-bottom:none}
+.pp-table .pp-num{width:38px;color:var(--muted);font-size:12px;text-align:center}
+.pp-table .pp-field{width:190px;font-weight:600;color:var(--teal);font-size:12.5px}
+.pp-table .pp-value{color:var(--bone);max-width:520px}
+.pp-table .pp-src{width:220px;color:var(--muted);font-size:12px}
+.hl-num{color:var(--flare);font-weight:600}
+.pp-chain b{color:var(--acid);font-weight:600}.pp-chain .ar{color:var(--teal);padding:0 2px}
+.pp-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid}
+.pp-chip.ok{color:var(--ok);border-color:rgba(61,220,132,.45);background:rgba(61,220,132,.1)}
+.pp-chip.bad{color:var(--bad);border-color:rgba(255,77,77,.45);background:rgba(255,77,77,.1)}
+@media(max-width:700px){.pp-table{min-width:560px}.pp-table .pp-field{width:130px}.pp-table .pp-src{width:150px}}
 .hero,.panel{padding:13px;border-radius:12px}.chart-controls{grid-template-columns:1fr}.chart-controls label,.chart-controls button{width:100%}.chart-card{padding:11px}.chart-wrap{margin:0 -1px}.metric-table table{min-width:650px}.detail-frame{height:620px;min-height:620px}.section-title h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.card,.panel,.chart-point{transition:none}.card:hover{transform:none}}
 </style>
@@ -502,15 +522,68 @@ details.fold .in2 p:last-child{margin:0}
       <div class="hr"></div>
       <details class="pp" id="project-passport" open>
         <summary><b>Паспорт проекта</b> · поля 1–9 из «Паспорт-финальная версия/Паспорт_Роснефть_Штумпф.md»</summary>
-        <div class="pp-grid">
-          <div class="pp-i"><span>Бизнес и заказчик</span><b>ПАО «НК «Роснефть», ВИНК полного цикла; решения — собственник и правление</b></div>
-          <div class="pp-i"><span>Отрасль</span><b>Нефтегазовый сектор (ТЭК): добыча, переработка, сбыт</b></div>
-          <div class="pp-i"><span>Масштаб</span><b>Выручка 2025 — 8&nbsp;236 млрд ₽, два независимых открытых источника</b></div>
-          <div class="pp-i"><span>Ограничение доступа</span><b>Только открытые данные; бюджет не раскрыт → нормировка, допущение 66–82 млрд ₽</b></div>
-          <div class="pp-i"><span>Тема и цель</span><b>Сокращение ИТ-расходов на 25% без потери выручки: 18,75 млрд ₽</b></div>
-          <div class="pp-i"><span>Результат</span><b>Реалистичная прибыль 16,52 млрд ₽ (0,20% выручки); нижняя граница коридора 16,47 млрд ₽</b></div>
-          <div class="pp-i"><span>Артефакты</span><b>Сценарии и лебеди ПР1–ПР2 → гипотезы G1–G5 → улучшения У1–У5 → процессы P1–P2</b></div>
-          <div class="pp-i"><span>Статус и просьба</span><b>G1–G3 проработаны, G4–G5 не реализованы; запрашивается ограниченный пилот У1–У2 с группой сравнения</b></div>
+        <div class="pp-table-wrap">
+          <table class="pp-table" aria-label="Паспорт проекта: сводная таблица полей 1–9">
+            <thead>
+              <tr><th class="pp-num">№</th><th class="pp-field">Поле</th><th class="pp-value">Содержание</th><th class="pp-src">Подтверждение / источник</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pp-num mono">1</td>
+                <th scope="row" class="pp-field">Бизнес и заказчик</th>
+                <td class="pp-value">ПАО «НК «Роснефть» — ВИНК полного цикла; решения принимают собственник и правление</td>
+                <td class="pp-src">Устав и годовая отчётность компании</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">2</td>
+                <th scope="row" class="pp-field">Отрасль</th>
+                <td class="pp-value">Нефтегазовый сектор (ТЭК): добыча, переработка, сбыт</td>
+                <td class="pp-src">Классификация отрасли, официальный сайт</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">3</td>
+                <th scope="row" class="pp-field">Масштаб</th>
+                <td class="pp-value">Выручка 2025 — <b class="mono hl-num">8&nbsp;236 млрд ₽</b></td>
+                <td class="pp-src">Два независимых открытых источника</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">4</td>
+                <th scope="row" class="pp-field">Ограничение доступа</th>
+                <td class="pp-value">Только открытые данные; ИТ-бюджет не раскрыт → нормировка, допущение <b class="mono hl-num">66–82 млрд ₽</b></td>
+                <td class="pp-src">Политика раскрытия компании</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">5</td>
+                <th scope="row" class="pp-field">Тема и цель</th>
+                <td class="pp-value">Сокращение ИТ-расходов на <b class="mono hl-num">25%</b> без потери выручки — <b class="mono hl-num">18,75 млрд ₽</b></td>
+                <td class="pp-src">Задача собственника (формулировка задания)</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">6</td>
+                <th scope="row" class="pp-field">Результат</th>
+                <td class="pp-value">Реалистичная прибыль <b class="mono hl-num">16,52 млрд ₽</b> (0,20% выручки); нижняя граница коридора <b class="mono hl-num">16,47 млрд ₽</b></td>
+                <td class="pp-src">Расчёт модели портфеля (этот пульт)</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">7</td>
+                <th scope="row" class="pp-field">Артефакты</th>
+                <td class="pp-value pp-chain">Сценарии и лебеди <b>ПР1–ПР2</b> <span class="ar">→</span> гипотезы <b>G1–G5</b> <span class="ar">→</span> улучшения <b>У1–У5</b> <span class="ar">→</span> процессы <b>P1–P2</b></td>
+                <td class="pp-src">Сквозная трассировка артефактов</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">8</td>
+                <th scope="row" class="pp-field">Статус</th>
+                <td class="pp-value"><span class="pp-chip ok">G1–G3 проработаны</span><span class="pp-chip bad">G4–G5 не реализованы</span></td>
+                <td class="pp-src">Реестр гипотез (раздел трассировки)</td>
+              </tr>
+              <tr>
+                <td class="pp-num mono">9</td>
+                <th scope="row" class="pp-field">Просьба</th>
+                <td class="pp-value">Ограниченный пилот <b>У1–У2</b> с группой сравнения</td>
+                <td class="pp-src">Раздел «Условия остановки» и лист решения</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </details>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
