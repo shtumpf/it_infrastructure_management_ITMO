@@ -392,6 +392,30 @@ details.fold .in2{padding:12px;background:rgba(11,19,25,.25);font-size:13.5px}
 details.fold .in2 p{margin:0 0 9px}
 details.fold .in2 p:last-child{margin:0}
 
+/* ---------- паспорт объекта ---------- */
+details.pas{border:1px solid var(--line);border-radius:12px;background:rgba(11,19,25,.45);margin:8px 0;overflow:hidden}
+details.pas>summary{cursor:pointer;list-style:none;padding:11px 12px;background:rgba(11,19,25,.55);font-size:13.5px;font-weight:600;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.pas>summary::-webkit-details-marker{display:none}
+details.pas>summary::before{content:'▶';color:var(--teal);font-size:11px;transition:transform .2s}
+details.pas[open]>summary::before{content:'▼'}
+details.pas>summary b{color:var(--bone)}
+details.pas>summary em{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.pas-in{padding:12px;background:rgba(11,19,25,.25)}
+.tw.pas-tw{max-height:min(70vh,620px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+table.pas-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.45}
+table.pas-table caption{caption-side:top;text-align:left;font-size:11px;color:var(--muted);padding:8px 10px 0}
+table.pas-table th,table.pas-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.pas-table thead th{position:sticky;top:0;z-index:1;background:var(--surface2);font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line2);white-space:nowrap}
+table.pas-table tbody tr:nth-child(even){background:rgba(16,217,196,.03)}
+table.pas-table tbody tr:hover{background:rgba(16,217,196,.08)}
+table.pas-table td.num{width:34px;text-align:center;font:600 12px var(--mono);color:var(--muted)}
+table.pas-table td.fld{width:172px;white-space:nowrap}
+table.pas-table td.fld b{color:var(--teal);font-weight:600}
+table.pas-table td.val{color:var(--bone);min-width:280px}
+table.pas-table td.src{width:216px;color:var(--dim);font-size:11.5px}
+table.pas-table .tag{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:99px;border:1px solid rgba(255,176,32,.5);color:#ffe4b0;font:10px var(--mono);white-space:nowrap}
+@media(max-width:900px){table.pas-table td.fld{width:auto;white-space:normal}table.pas-table td.src{width:auto}table.pas-table td.val{min-width:200px}}
+
 /* ---------- адаптивность ---------- */
 @media(max-width:1240px){
   .sand{grid-template-columns:1fr}
@@ -490,6 +514,73 @@ details.fold .in2 p:last-child{margin:0}
         <button class="btn sm" data-jump="registry">Реестр допущений</button>
         <button class="btn sm gh" id="copyBrief">Копировать сводку</button>
       </div>
+      <details class="pas" id="object-passport">
+        <summary><b>Паспорт объекта</b><em>поля 1–9 · «Паспорт-финальная версия / Паспорт_Роснефть_Штумпф.md»</em></summary>
+        <div class="pas-in">
+          <div class="tw pas-tw">
+            <table class="pas-table">
+              <caption>Объект исследования — открытые сведения о компании на входе в проект. Клик по подсвеченной величине открывает карточку источника (трассировка).</caption>
+              <thead><tr><th>№</th><th>Поле паспорта</th><th>Содержание</th><th>Подтверждение</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="num">1</td>
+                  <td class="fld"><b>Бизнес</b></td>
+                  <td class="val">ПАО «НК «Роснефть» — одна из крупнейших публичных вертикально-интегрированных нефтегазовых компаний (ВИНК) мира, лидер среди российских компаний по выручке.</td>
+                  <td class="src">Официальный сайт rosneft.com [1]</td>
+                </tr>
+                <tr>
+                  <td class="num">2</td>
+                  <td class="fld"><b>Отрасль</b></td>
+                  <td class="val">Нефтегазовый сектор (ТЭК): разведка и добыча → переработка и нефтехимия → сбыт нефтепродуктов; ВИНК полного цикла.</td>
+                  <td class="src">Официальный сайт rosneft.com [1]</td>
+                </tr>
+                <tr>
+                  <td class="num">3</td>
+                  <td class="fld"><b>Выручка</b></td>
+                  <td class="val"><button class="source-marker" data-source-id="T-01">8 236 млрд ₽ (2025 г.)</button> — нормативная база всей модели.</td>
+                  <td class="src">Пресс-релиз о результатах [1]; финансовая аналитика (Альфа-Банк) [2]; МСФО, с. 10 и 46 [3]</td>
+                </tr>
+                <tr>
+                  <td class="num">4</td>
+                  <td class="fld"><b>Подтверждение масштаба</b></td>
+                  <td class="val">Только публичные данные, два независимых источника: официальная отчётность МСФО эмитента и агрегаторы раскрытия / финансовая аналитика.</td>
+                  <td class="src">rosneft.ru [3], e-disclosure.ru [4]</td>
+                </tr>
+                <tr>
+                  <td class="num">5</td>
+                  <td class="fld"><b>Направления выручки</b></td>
+                  <td class="val">Добыча углеводородов (верхний сегмент), переработка и сбыт (нижний сегмент), торговая и прочая деятельность. Доли направлений публично не приняты и не подменяются оценкой.</td>
+                  <td class="src">Публичные сведения о сбытовой политике и сети АЗС на сайте компании</td>
+                </tr>
+                <tr>
+                  <td class="num">6</td>
+                  <td class="fld"><b>Клиенты и каналы</b></td>
+                  <td class="val">B2B/B2G (оптовые покупатели нефти и газа, госконтракты, экспорт) и B2C (население). Каналы: прямые долгосрочные контракты, биржевые торги (СПбМТСБ), розничная сеть АЗС («Роснефть», «Башнефть»).</td>
+                  <td class="src">Публичные сведения о сбытовой политике и сети АЗС на сайте компании</td>
+                </tr>
+                <tr>
+                  <td class="num">7</td>
+                  <td class="fld"><b>Что известно об ИТ на входе</b></td>
+                  <td class="val">1. ИТ-функция — дочерняя компания (ранее ООО «РН-Информ», сейчас ООО ИК «СИБИНТЕК»);<br>2. закупки ИТ идут через закрытые секции ЭТП «ТЭК-Торг»;<br>3. активное импортозамещение: миграция на PostgreSQL, тестирование отечественных АТС, платформа ЕЦПК.</td>
+                  <td class="src">list-org.com, zakupki.rosneft.com, TAdviser [5]–[18]</td>
+                </tr>
+                <tr>
+                  <td class="num">8</td>
+                  <td class="fld"><b>Доступ к сведениям</b></td>
+                  <td class="val">Только открытые данные: отчётность, тендеры, вакансии, новости. Внутреннего доступа к инфраструктуре, архитектурам и бюджетам нет.</td>
+                  <td class="src">Работа с открытыми источниками данных</td>
+                </tr>
+                <tr>
+                  <td class="num">9</td>
+                  <td class="fld"><b>Ограничения на раскрытие</b></td>
+                  <td class="val">Компания ограничивает раскрытие операционных деталей и ИТ-бюджетов<span class="tag">следствие: нормировка вместо бюджета</span></td>
+                  <td class="src"><button class="source-marker" data-source-id="T-08">Использование нормировки: 66–82 млрд ₽, база 75 млрд ₽</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
       <div class="et">
         <div class="et-r"><span>Выручка базового года, норматив коридора</span><b><button class="source-marker" data-source-id="T-01">8 236 млрд ₽</button></b></div>
         <div class="et-r"><span>Расходы на технологии, допущение вместо бюджета</span><b><button class="source-marker" data-source-id="T-08">75 млрд ₽</button></b></div>
